@@ -6,6 +6,7 @@
 - Базовая архитектура: Decoder only c 29. млн. параметров>
 
 **Структура проекта** 
+```text
 basellm-inference-service/
 ├── app.py                   # Точка входа FastAPI и инициализация роутов
 ├── model.py                 # Архитектура модели
@@ -14,6 +15,7 @@ basellm-inference-service/
 ├── .gitignore
 ├── requirements.txt         # Зависимости Python (fastapi, uvicorn, torch, transformers и др.)
 └── README.md                # Документация проекта
+```
 
 **Установка и запуск**
 

@@ -42,4 +42,82 @@ basellm-inference-service/
 
 ## Установка и запуск
 
-## Примеры использования сервиса
+1. **Клонируйте репозиторий и перейдите в директорию проекта:**
+   ```bash
+   git clone https://github.com<ваш-логин>/basellm-inference-service.git
+   cd basellm-inference-service
+   ```
+
+2. **Создайте и активируйте виртуальное окружение:**
+   ```bash
+   python -m venv venv
+   # Для Linux / macOS:
+   source venv/bin/activate
+   # Для Windows:
+   venv\Scripts\activate
+   ```
+
+3. **Установите зависимости:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Добавьте файлы модели и токенизатора:**
+   Так как папка `Trained models/` исключена из репозитория, перед запуском поместите в неё два файла:
+   * `Trained models/best_model.pt` — веса обученной модели.
+   * `Trained models/my_tokenizer.pkl` — сериализованный объект BPE-токенизатора.
+
+   *(Примечание: инференс настроен на выполнение на CPU).*
+
+5. **Запустите сервер:**
+   ```bash
+   python app.py
+   ```
+   Сервер запустится локально по адресу `http://127.0.0.1:8000`. Интерактивная документация Swagger UI будет доступна по адресу `http://127.0.0`.
+
+---
+
+## Примеры использования API
+
+### 1. Проверка работоспособности сервера (`GET /`)
+```bash
+curl -X GET "http://127.0.0"
+```
+**Ответ:**
+```json
+{
+  "message": "Hello User! LLM is ready to work."
+}
+```
+
+### 2. Генерация текста (`POST /`)
+**Параметры тела запроса (JSON):**
+* `input_text` *(string, по умолчанию `"Привет!"`)* — текст промпта (автоматически оборачивается в формат ChatML).
+* `text_gen_method` *(string, по умолчанию `"temperature"`)* — метод декодирования: `"temperature"` или `"beam_search"`.
+* `top_k` *(integer, по умолчанию `13`)* — количество наиболее вероятных токенов для сэмплирования (используется при методе `"temperature"`).
+
+**Пример запроса через `curl`:**
+```bash
+curl -X POST "http://127.0.0" \
+     -H "Content-Type: application/json" \
+     -d '{
+           "input_text": "Привет! Расскажи о себе.",
+           "text_gen_method": "temperature",
+           "top_k": 13
+         }'
+```
+
+**Пример запроса на Python:**
+```python
+import requests
+
+response = requests.post(
+    "http://127.0.0",
+    json={
+        "input_text": "Привет! Расскажи о себе.",
+        "text_gen_method": "temperature",
+        "top_k": 13
+    }
+)
+print(response.json())
+```

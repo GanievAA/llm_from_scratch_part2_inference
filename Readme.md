@@ -44,15 +44,12 @@ basellm-inference-service/
 
 1. **Клонируйте репозиторий и перейдите в директорию проекта:**
    ```bash
-   git clone https://github.com<ваш-логин>/basellm-inference-service.git
-   cd basellm-inference-service
+   git clone https://github.com/GanievAA/llm_from_scratch_part2_inference.git
    ```
 
 2. **Создайте и активируйте виртуальное окружение:**
    ```bash
    python -m venv venv
-   # Для Linux / macOS:
-   source venv/bin/activate
    # Для Windows:
    venv\Scripts\activate
    ```
@@ -63,9 +60,9 @@ basellm-inference-service/
    ```
 
 4. **Добавьте файлы модели и токенизатора:**
-   Так как папка `Trained models/` исключена из репозитория, перед запуском поместите в неё два файла:
-   * `Trained models/best_model.pt` — веса обученной модели.
-   * `Trained models/my_tokenizer.pkl` — сериализованный объект BPE-токенизатора.
+  В папку `Trained models/` нужно поместить файл с весами обученной модели загруденной из яндекс диска
+   * `Trained models/best_model_sft.pt` — веса обученной модели (нужно добавить).
+   * `Trained models/my_tokenizer.pkl` — сериализованный объект BPE-токенизатора (уже помещен в папку).
 
    *(Примечание: инференс настроен на выполнение на CPU).*
 

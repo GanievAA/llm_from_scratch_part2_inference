@@ -60,8 +60,8 @@ basellm-inference-service/
    ```
 
 4. **Добавьте файлы модели и токенизатора:**
-  В папку `Trained models/` нужно поместить файл с весами обученной модели загруденной из яндекс диска
-   * `Trained models/best_model_sft.pt` — веса обученной модели (нужно добавить).
+  В папку `Trained models/` нужно поместить файл с весами обученной модели загруженный из яндекс диска
+   * `Trained models/best_model_sft.pt` — веса обученной модели (нужно добавить из яндекс диска).
    * `Trained models/my_tokenizer.pkl` — сериализованный объект BPE-токенизатора (уже помещен в папку).
 
    *(Примечание: инференс настроен на выполнение на CPU).*
@@ -70,7 +70,7 @@ basellm-inference-service/
    ```bash
    python app.py
    ```
-   Сервер запустится локально по адресу `http://127.0.0.1:8000`. Интерактивная документация Swagger UI будет доступна по адресу `http://127.0.0`.
+   Сервер запустится локально по адресу `http://127.0.0.1:8000`.
 
 ---
 
@@ -78,7 +78,7 @@ basellm-inference-service/
 
 ### 1. Проверка работоспособности сервера (`GET /`)
 ```bash
-curl -X GET "http://127.0.0"
+curl -X GET "http://127.0.0.1:8000"
 ```
 **Ответ:**
 ```json
@@ -95,26 +95,5 @@ curl -X GET "http://127.0.0"
 
 **Пример запроса через `curl`:**
 ```bash
-curl -X POST "http://127.0.0" \
-     -H "Content-Type: application/json" \
-     -d '{
-           "input_text": "Привет! Расскажи о себе.",
-           "text_gen_method": "temperature",
-           "top_k": 13
-         }'
-```
-
-**Пример запроса на Python:**
-```python
-import requests
-
-response = requests.post(
-    "http://127.0.0",
-    json={
-        "input_text": "Привет! Расскажи о себе.",
-        "text_gen_method": "temperature",
-        "top_k": 13
-    }
-)
-print(response.json())
+curl -X POST "http://127.0.0.1:8000" -H "Content-Type: application/json" -d "{\"input_text\": \"Привет! Как дела?.\", \"text_gen_method\": \"temperature\", \"top_k\": 13}"
 ```

@@ -17,7 +17,7 @@ def load_model_and_tokenizer():
     with open('Trained models/my_tokenizer.pkl', 'rb') as f:
         loaded_tokenizer = pickle.load(f)
     loaded_model = BaseLLM(num_embeddings=len(loaded_tokenizer.base_vocab), embedding_dim=1024, max_text_len=1024)
-    loaded_model.load_state_dict(torch.load('Trained models/best_model.pt', map_location='cpu'))
+    loaded_model.load_state_dict(torch.load('Trained models/best_model_sft.pt', map_location='cpu'))
     loaded_model.eval()
     return loaded_tokenizer, loaded_model
 

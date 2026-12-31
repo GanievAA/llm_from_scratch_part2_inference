@@ -97,3 +97,10 @@ curl -X GET "http://127.0.0.1:8000"
 ```bash
 curl -X POST "http://127.0.0.1:8000" -H "Content-Type: application/json" -d "{\"input_text\": \"Привет! Как дела?.\", \"text_gen_method\": \"temperature\", \"top_k\": 13}"
 ```
+
+**Ответ:**
+```json
+{
+  "message":"<bos><|im_start|>user \nпривет! как дела?. <|im_end|> \n<|im_start|>assistant \nкак дела?, может, хорошая идеальная спасибо за привет!<|im_end|><eos>"
+}
+```
